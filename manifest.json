@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.realzsy.token-rate-bubble",
+  "name": "Token 速率气泡",
+  "version": "0.2.1",
+  "main": "main.js",
+  "author": "realzsy",
+  "license": "MIT",
+  "homepage": "https://github.com/realzsy/token-rate-bubble",
+  "repository": "https://github.com/realzsy/token-rate-bubble.git",
+  "engines": {
+    "piDesktop": ">=0.20.0"
+  },
+  "categories": ["productivity", "developer-tools"],
+  "keywords": ["token", "tokens/s", "speed", "throughput", "速率", "速度", "生成速度"],
+  "description": "在聊天输入框右侧、OpenCode 额度气泡的左边实时显示当前生成速度（≈ token/s）：加载后立即显示占位，模型输出时随文字增长实时刷新并带脉冲圆点，回合结束后保留最后一次读数；每个对话独立统计，只计算当前可见对话的实时输出，后台对话不会串入。纯本机估算，不发任何网络请求，也不读取对话记录或项目文件；中英双语。",
+  "safetyNotes": "纯本地、只读、零网络。插件不申请 net、fs、session 等任何权限，只使用 renderer.extension 在聊天输入框旁绘制自己的一枚指示器：它观察当前窗口里聊天气泡已渲染文本的增长量来估算生成速度（中文约 1 字 1 token，其他约 4 字符 1 token，1.5 秒滑动窗口）。不读取对话原文以外的东西，不写文件，不调用主进程，也不向任何服务器发送数据。",
+  "changelog": "0.2.1 — 每个对话独立显示速率：只采样当前可见的对话窗格（.session-pane[data-visible=\"true\"]），各对话拥有独立的速度跟踪器；后台对话继续输出不会影响当前读数，切换对话时显示该对话自己的上次读数。\n0.2.0 — 速率气泡加载后立即显示（未测到速度前为占位“— tok/s”），不再等到首次读数才出现；首次读数更快（0.6 秒持续输出）；当前回合内即使气泡未带 streaming 类也能从活动回合的助手片段估算。\n0.1.0 — 首个版本：输入框右侧、OpenCode 额度气泡左侧的实时生成速度气泡（≈ token/s），纯本机估算，中英双语。",
+  "permissions": ["renderer.extension"],
+  "renderer": "renderer/rate.mjs",
+  "i18n": {
+    "en": {
+      "name": "Token Rate Bubble",
+      "description": "Live generation speed beside the chat composer, sitting to the left of the OpenCode quota bubble: the chip is visible as soon as the plugin loads (showing a placeholder until the first reading), follows the output while the model writes, then keeps the last reading. Each conversation is tracked independently — only the visible conversation's live output is measured, so background conversations never leak into it. Estimated locally from the rendered text, no network requests, no file or transcript reads; English and Simplified Chinese.",
+      "safetyNotes": "Local, read-only, zero network. It requests no net, fs or session permissions and uses only renderer.extension to draw one indicator of its own next to the chat input. It measures how fast the already-rendered text of the chat bubbles grows (about 1 token per CJK character, about 4 characters per token otherwise, 1.5 s sliding window). Nothing is written to disk, the main process is never called, and no data leaves the machine."
+    },
+    "zh-CN": {
+      "name": "Token 速率气泡",
+      "description": "在聊天输入框右侧、OpenCode 额度气泡的左边实时显示当前生成速度（≈ token/s）：加载后立即显示占位，模型输出时随文字增长实时刷新并带脉冲圆点，回合结束后保留最后一次读数；每个对话独立统计，只计算当前可见对话的实时输出，后台对话不会串入。纯本机估算，不发任何网络请求，也不读取对话记录或项目文件；中英双语。",
+      "safetyNotes": "纯本地、只读、零网络。插件不申请 net、fs、session 等任何权限，只使用 renderer.extension 在聊天输入框旁绘制自己的一枚指示器：它观察当前窗口里聊天气泡已渲染文本的增长量来估算生成速度（中文约 1 字 1 token，其他约 4 字符 1 token，1.5 秒滑动窗口）。不读取对话原文以外的东西，不写文件，不调用主进程，也不向任何服务器发送数据。"
+    }
+  }
+}
